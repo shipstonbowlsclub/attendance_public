@@ -1,0 +1,111 @@
+
+    <!DOCTYPE html>
+    <html>
+    <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <title>Member QR Codes</title>
+    <style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin: 20px;
+    }
+    select, button {
+        font-size: 18px;
+        padding: 10px;
+        margin: 10px;
+    }
+    </style>
+    </head>
+    <body>
+
+    <h2>Member QR Code Viewer</h2>
+
+    <select id="memberSelect" onchange="showQR()">
+
+        <option value="">-- Select Member --</option>
+    </select>
+
+    <div id="qrcode" style="margin-top:20px;"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <script>
+    // Embedded members list
+    const members = [
+        { name: "Beryl Brooks", code: "7869" },
+    { name: "Bill Emm", code: "3978" },
+    { name: "Brian Aspery", code: "4048" },
+    { name: "Brian Newson", code: "2024" },
+    { name: "Bridget Smith", code: "7541" },
+    { name: "C M Littlefield", code: "2773" },
+    { name: "Chris Rudd", code: "1374" },
+    { name: "Colin Jones", code: "2035" },
+    { name: "Don Moss", code: "7734" },
+    { name: "Doris Paish", code: "1625" },
+    { name: "Gary Garside", code: "9214" },
+    { name: "Geoff Rudd", code: "0431" },
+    { name: "Gerald Smith", code: "8519" },
+    { name: "Helen Phillips", code: "4537" },
+    { name: "Ieuan Edwards", code: "0339" },
+    { name: "Janet Connor", code: "9043" },
+    { name: "Jeff Paish", code: "6697" },
+    { name: "Jennifer Gardiner", code: "6937" },
+    { name: "John Brain", code: "0179" },
+    { name: "John Gardiner", code: "3809" },
+    { name: "John Grimmett", code: "4504" },
+    { name: "Judith Cooper", code: "3149" },
+    { name: "Keith Higginson", code: "2342" },
+    { name: "Lynda Jones", code: "8020" },
+    { name: "Marilyn Gabb", code: "6108" },
+    { name: "Martin Corbett", code: "0282" },
+    { name: "Mauveen Ball", code: "9167" },
+    { name: "Mavis Baldwin", code: "1261" },
+    { name: "Nancy Hougham", code: "7110" },
+    { name: "Nobby Hawtin", code: "7803" },
+    { name: "Pam Tilley", code: "7289" },
+    { name: "Pat Reed", code: "9587" },
+    { name: "Paul Chapman", code: "6095" },
+    { name: "Peter Betteridge", code: "8882" },
+    { name: "Phillip Short", code: "4366" },
+    { name: "Ray Thomas", code: "0351" },
+    { name: "Richard Baldwin", code: "7074" },
+    { name: "Robert Phillips", code: "4742" },
+    { name: "Rosemary Wheeler", code: "2182" },
+    { name: "Stephen Yates", code: "5754" },
+    { name: "Terry Gabb", code: "4800" },
+    { name: "Thomas Slinger", code: "3616" },
+    { name: "Tom Reed", code: "2999" },
+    { name: "Ully Beauchamp", code: "2604" }
+    ];
+
+    // Populate dropdown
+    const sel = document.getElementById("memberSelect");
+    members.forEach(m => {
+        let opt = document.createElement("option");
+        opt.value = m.code;
+        opt.text = m.name;
+        sel.appendChild(opt);
+    });
+
+    function showQR() {
+        const code = sel.value;
+        if (!code) {
+            alert("Please select a member");
+            return;
+        }
+        document.getElementById("qrcode").innerHTML = "";
+        new QRCode(document.getElementById("qrcode"), {
+            text: code,
+            width: 192,
+            height: 192
+        });
+    }
+    </script>
+
+    </body>
+    </html>
+    
+
+
